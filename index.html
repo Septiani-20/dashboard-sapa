@@ -279,6 +279,29 @@
   }
   .equip-summary strong{ color:var(--ink); }
 
+  /* ---------- Ringkasan Detail Indikator ---------- */
+  .summary-scroll{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .summary-table{ min-width:1320px; font-size:13px; }
+  .summary-table th,.summary-table td{ text-align:center; padding:8px 7px; border:1px solid var(--line); }
+  .summary-table thead th{ background:#12365E; color:#fff; border-color:#0D2A4A; vertical-align:middle; }
+  .summary-table thead th.phase-head{ background:#B8860B; border-color:#8F6808; color:#fff; }
+  .summary-table thead th.month-head{ background:#D9A62E; border-color:#B8860B; color:#241A00; }
+  .summary-table thead th.dec-head{ background:#C8102E; border-color:#8F0B21; color:#fff; }
+  .summary-table tbody th,.summary-table tbody td{ background:var(--surface); }
+  .summary-table tbody th.ind-cell,.summary-table tbody th.sub-cell{ font-weight:800; letter-spacing:.04em; vertical-align:middle; }
+  .summary-table tbody th.measure-cell{ text-align:left; font-weight:700; min-width:230px; }
+  .summary-table tbody td{ font-variant-numeric:tabular-nums; }
+  .summary-table tbody tr.hl-row th.measure-cell,.summary-table tbody tr.hl-row td{ background:var(--yellow-soft); }
+  .summary-table .growth-good{ color:var(--good); font-weight:700; }
+  .summary-table .growth-bad{ color:var(--bad); font-weight:700; }
+  .summary-table .growth-flat{ color:var(--ink-2); font-weight:700; }
+  .summary-status{ display:inline-block; min-width:76px; padding:3px 8px; border-radius:999px; font-size:11.5px; font-weight:800; letter-spacing:.04em; }
+  .summary-status.ok{ background:var(--good-bg); color:var(--good); }
+  .summary-status.no{ background:var(--bad-bg); color:var(--bad); }
+  .summary-status.held{ background:var(--warn-bg); color:var(--warn); }
+  .summary-note{ font-size:13px; color:var(--ink-2); margin:10px 0 0; max-width:980px; }
+  .summary-note strong{ color:var(--ink); }
+
   footer.notes{
     margin-top:36px; background:var(--surface); border:1px solid var(--line);
     border-radius:var(--radius); padding:18px 20px; font-size:13.5px; color:var(--ink-2);
@@ -334,6 +357,91 @@
       Max Display Des MTD 1–7 Area 90,18% vs target 95% <span class="status no">Belum</span> — hanya W042 (100,00%) dan W015 (96,43%) yang mencapai/melewati 95% (closing Nov 91,88%)</div>
     </div>
   </div>
+
+  <!-- Ringkasan Detail Indikator SAPA — Before vs Phase 1 -->
+  <section id="ringkasan-detail-indikator" aria-label="Ringkasan Detail Indikator SAPA Before vs Phase 1">
+    <h2><span class="bar"></span>Ringkasan Detail Indikator SAPA — Before vs Phase 1</h2>
+    <p class="sec-sub">Pergerakan detail indikator Area Project: <strong>Before (History &amp; Target)</strong> dibandingkan <strong>Phase 1 — Oktober 2026, November 2026, dan Desember 2026 MTD</strong>. ACV SLA = Target ÷ Aktual; indikator lain = Aktual ÷ Target. Growth Oktober vs History, November vs Oktober, Desember vs November. Status <strong>TERCAPAI</strong> bila ACV ≥ 100%, kecuali Komplain &gt; 0 tetap <strong>BELUM</strong>.</p>
+    <div class="table-card"><div class="summary-scroll">
+      <table class="summary-table" aria-label="Tabel Ringkasan Detail Indikator SAPA Before vs Phase 1">
+        <thead>
+          <tr>
+            <th rowspan="3">Indikator</th>
+            <th rowspan="3">Sub Indikator</th>
+            <th rowspan="3">Ukuran Keberhasilan</th>
+            <th colspan="2">Before</th>
+            <th colspan="12" class="phase-head">Phase 1</th>
+          </tr>
+          <tr>
+            <th rowspan="2">History</th><th rowspan="2">Target</th>
+            <th colspan="4" class="month-head">Oktober 2026</th>
+            <th colspan="4" class="month-head">November 2026</th>
+            <th colspan="4" class="dec-head">Desember 2026 MTD</th>
+          </tr>
+          <tr>
+            <th>Aktual</th><th>ACV</th><th>Growth</th><th>Status</th>
+            <th>Aktual</th><th>ACV</th><th>Growth</th><th>Status</th>
+            <th>Aktual</th><th>ACV</th><th>Growth</th><th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th rowspan="7" class="ind-cell">SAPA</th>
+            <th rowspan="5" class="sub-cell">ONTIME DELIVERY</th>
+            <th class="measure-cell">SLA Respon (menit)</th>
+            <td>4,0</td><td><strong>1,0</strong></td>
+            <td>3,87</td><td>25,84%</td><td class="growth-good">-3,25%</td><td><span class="summary-status no">BELUM</span></td>
+            <td>1,97</td><td>50,76%</td><td class="growth-good">-49,10%</td><td><span class="summary-status no">BELUM</span></td>
+            <td>1,58</td><td>63,29%</td><td class="growth-good">-19,80%</td><td><span class="summary-status no">BELUM</span></td>
+          </tr>
+          <tr>
+            <th class="measure-cell">SLA Penyiapan (menit)</th>
+            <td>11,0</td><td><strong>10,0</strong></td>
+            <td>9,86</td><td>101,42%</td><td class="growth-good">-10,36%</td><td><span class="summary-status ok">TERCAPAI</span></td>
+            <td>8,18</td><td>122,25%</td><td class="growth-good">-17,04%</td><td><span class="summary-status ok">TERCAPAI</span></td>
+            <td>7,54</td><td>132,63%</td><td class="growth-good">-7,82%</td><td><span class="summary-status ok">TERCAPAI</span></td>
+          </tr>
+          <tr>
+            <th class="measure-cell">Kendaraan Siap Beroperasional</th>
+            <td>9</td><td><strong>14</strong></td>
+            <td>13</td><td>92,86%</td><td class="growth-good">+44,44%</td><td><span class="summary-status no">BELUM</span></td>
+            <td>13</td><td>92,86%</td><td class="growth-flat">0,00%</td><td><span class="summary-status no">BELUM</span></td>
+            <td>7</td><td>50,00%</td><td class="growth-bad">-46,15%</td><td><span class="summary-status no">BELUM</span></td>
+          </tr>
+          <tr>
+            <th class="measure-cell">Penggunaan Max Display</th>
+            <td>89,87%</td><td><strong>95,00%</strong></td>
+            <td>91,00%</td><td>95,79%</td><td class="growth-good">+1,26%</td><td><span class="summary-status no">BELUM</span></td>
+            <td>91,88%</td><td>96,72%</td><td class="growth-good">+0,97%</td><td><span class="summary-status no">BELUM</span></td>
+            <td>90,18%</td><td>94,93%</td><td class="growth-bad">-1,85%</td><td><span class="summary-status no">BELUM</span></td>
+          </tr>
+          <tr class="hl-row">
+            <th class="measure-cell">Ontime Delivery</th>
+            <td>80,71%</td><td><strong>99,00%</strong></td>
+            <td>93,09%</td><td>94,03%</td><td class="growth-good">+15,34%</td><td><span class="summary-status no">BELUM</span></td>
+            <td>95,35%</td><td>96,31%</td><td class="growth-good">+2,43%</td><td><span class="summary-status no">BELUM</span></td>
+            <td>96,38%</td><td>97,35%</td><td class="growth-good">+1,08%</td><td><span class="summary-status no">BELUM</span></td>
+          </tr>
+          <tr>
+            <th rowspan="2" class="sub-cell">KOMPLAIN</th>
+            <th class="measure-cell">Knowledge (Personil Lulus FT)</th>
+            <td>54,55%</td><td><strong>80,00%</strong></td>
+            <td>96,00%</td><td>120,00%</td><td class="growth-good">+75,99%</td><td><span class="summary-status ok">TERCAPAI</span></td>
+            <td>96,00%</td><td>120,00%</td><td class="growth-flat">0,00%</td><td><span class="summary-status ok">TERCAPAI</span></td>
+            <td class="na">-</td><td class="na">-</td><td class="na">-</td><td class="na">-</td>
+          </tr>
+          <tr class="hl-row">
+            <th class="measure-cell">Komplain</th>
+            <td>54</td><td><strong>0</strong></td>
+            <td>1</td><td>100,00%</td><td class="growth-good">-98,15%</td><td><span class="summary-status no">BELUM</span></td>
+            <td>8</td><td>100,00%</td><td class="growth-bad">+700,00%</td><td><span class="summary-status no">BELUM</span></td>
+            <td><strong>0 DITAHAN</strong></td><td class="na">-</td><td class="na">-</td><td><span class="summary-status held">DITAHAN</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div></div>
+    <p class="summary-note"><strong>Catatan basis Desember MTD:</strong> SLA Respon, SLA Penyiapan &amp; Max Display = <strong>MTD 1–7</strong> (SLA basis Master Rescue); Ontime Delivery = <strong>MTD 1–18 IKTS resmi, rata-rata 5 toko</strong>; Kendaraan = <strong>SO 21 Des, 7 operasional dari standar tetap 9</strong> (bukan final bulan; ACV tetap terhadap target 14); Knowledge FT Desember <strong>belum ada (“-”)</strong>, History FT <strong>54,55% (30/55)</strong>; Komplain Desember <strong>0 DITAHAN</strong> di dashboard sesuai arahan — file IKTS mencatat <strong>W015 1</strong>, toko lain 0 — sehingga ACV &amp; Growth Desember tampil “-”. Tabel dapat digeser ke samping di HP.</p>
+  </section>
 
   <!-- Pencapaian Dashboard SAPA per AC -->
   <section aria-label="Pergerakan pencapaian Dashboard SAPA per AC">
