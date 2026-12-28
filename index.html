@@ -314,6 +314,30 @@
     html{ scroll-behavior:auto; }
     *{ transition:none !important; }
   }
+
+  /* ---------- Freeze kolom label saat tabel digeser (HP) ---------- */
+  .table-scroll th:first-child,.table-scroll td:first-child{
+    position:sticky; left:0; z-index:2; background:var(--surface);
+    box-shadow:1px 0 0 var(--line-strong);
+  }
+  .table-scroll thead th:first-child{ background:var(--surface-2); z-index:3; }
+  .table-scroll thead th.proj-col:first-child{ background:var(--yellow-soft); }
+  .table-scroll tbody tr.agg-row th:first-child,.table-scroll tbody tr.tot-row th:first-child{ background:var(--surface-2); }
+  .table-scroll .phase-row td:first-child,.table-scroll .group-row td:first-child{ position:static; box-shadow:none; }
+  /* Ringkasan: yang di-freeze kolom Ukuran Keberhasilan; Indikator/Sub ikut tergeser */
+  .summary-table th:first-child,.summary-table td:first-child{ position:static; box-shadow:none; }
+  .summary-table tbody th.measure-cell{
+    position:sticky; left:0; z-index:2; background:var(--surface);
+    box-shadow:1px 0 0 var(--line-strong); white-space:normal;
+  }
+  .summary-table tbody tr.hl-row th.measure-cell{ background:var(--yellow-soft); }
+  .summary-table thead tr:first-child th:nth-child(3){
+    position:sticky; left:0; z-index:3; background:#12365E;
+    box-shadow:1px 0 0 #0D2A4A;
+  }
+  @media (max-width:640px){
+    .summary-table tbody th.measure-cell{ min-width:148px; max-width:148px; }
+  }
 </style>
 </head>
 <body>
